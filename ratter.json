@@ -1,0 +1,150 @@
+{
+  "rubrik": "Veckans matlådor",
+  "ingress": "Välj antal portioner och skicka din beställning. Lådorna går bra att frysa in.",
+  "leverans": "Beställningen kan ta upp till två dagar.",
+  "ratter": [
+    {
+      "nr": 11,
+      "namn": "Köttbullar med potatismos",
+      "text": "Köttbullar med svampsås.",
+      "tillbehor": "potatismos och lingon",
+      "veg": false,
+      "meny": true,
+      "bild": "bullar",
+      "fargTillbehor": "#f7e3a1",
+      "fargRatt": "#d9b384"
+    },
+    {
+      "nr": 12,
+      "namn": "Chili con carne",
+      "text": "Nötfärs, kidneybönor, paprika och tomat.",
+      "tillbehor": "ris",
+      "veg": false,
+      "meny": true,
+      "bild": "gryta",
+      "fargTillbehor": "#fff6df",
+      "fargRatt": "#9c2f1a"
+    },
+    {
+      "nr": 13,
+      "namn": "Pannkakor med sylt",
+      "text": "Tunna pannkakor.",
+      "tillbehor": "sylt",
+      "veg": true,
+      "meny": true,
+      "bild": "pannkakor",
+      "fargTillbehor": "#b3203a",
+      "fargRatt": "#fbeecb"
+    },
+    {
+      "nr": 1,
+      "namn": "Linsgryta med kokos",
+      "text": "Röda linser, tomat, kokosmjölk och curry.",
+      "tillbehor": "ris",
+      "veg": true,
+      "meny": true,
+      "bild": "gryta",
+      "fargTillbehor": "#fff6df",
+      "fargRatt": "#e8962e"
+    },
+    {
+      "nr": 3,
+      "namn": "Kyckling tikka masala",
+      "text": "Kyckling i krämig, kryddig tomatsås.",
+      "tillbehor": "ris",
+      "veg": false,
+      "meny": true,
+      "bild": "gryta",
+      "fargTillbehor": "#fff6df",
+      "fargRatt": "#dd6b2c"
+    },
+    {
+      "nr": 2,
+      "namn": "Köttfärssås med pasta",
+      "text": "Långkokt köttfärssås med tomat och morot.",
+      "tillbehor": "pasta",
+      "veg": false,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#f5d98b",
+      "fargRatt": "#b5371f"
+    },
+    {
+      "nr": 4,
+      "namn": "Ärtsoppa",
+      "text": "Gul ärtsoppa med timjan.",
+      "tillbehor": "senap och bröd",
+      "veg": false,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#c98a4b",
+      "fargRatt": "#d9b43a"
+    },
+    {
+      "nr": 5,
+      "namn": "Lax i dillsås",
+      "text": "Lax i sås med citron och dill.",
+      "tillbehor": "ris",
+      "veg": false,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#fff6df",
+      "fargRatt": "#f0b49a"
+    },
+    {
+      "nr": 6,
+      "namn": "Chili sin carne",
+      "text": "Svarta bönor, majs, paprika och tomat.",
+      "tillbehor": "ris",
+      "veg": true,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#fff6df",
+      "fargRatt": "#8f2a1c"
+    },
+    {
+      "nr": 7,
+      "namn": "Kycklinggryta med ajvar",
+      "text": "Kyckling, paprika och ajvar.",
+      "tillbehor": "bulgur",
+      "veg": false,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#e3c183",
+      "fargRatt": "#cf4a28"
+    },
+    {
+      "nr": 8,
+      "namn": "Kalops med potatismos",
+      "text": "Långkokt nötkött med morot och kryddpeppar.",
+      "tillbehor": "potatismos",
+      "veg": false,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#f7e3a1",
+      "fargRatt": "#6e3a22"
+    },
+    {
+      "nr": 9,
+      "namn": "Minestrone",
+      "text": "Grönsakssoppa med vita bönor och tomat.",
+      "tillbehor": "bröd",
+      "veg": true,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#c98a4b",
+      "fargRatt": "#d4562f"
+    },
+    {
+      "nr": 10,
+      "namn": "Lasagne med spenat och linser",
+      "text": "Lasagne med linser, spenat och tomatsås.",
+      "tillbehor": "",
+      "veg": true,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#5f8a3c",
+      "fargRatt": "#c8452a"
+    }
+  ]
+}

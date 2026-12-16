@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ändra menyn</title>
+<script src="matlada.js"></script>
+<style>
+:root{color-scheme:light dark;--top:light-dark(#ffc938,#4a1530);--topink:light-dark(#2b1020,#fff1d6);--bg:light-dark(#fff,#1d0d16);--ink:light-dark(#2b1020,#fbeee2);--soft:light-dark(#6d5562,#ccb3bd);--line:light-dark(#cdbcc4,#5f4155);--act:light-dark(#b3261e,#ff8a6b);--actink:light-dark(#fff,#2b1020);--box:light-dark(#7a1f3d,#8f2b4c)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;padding-bottom:130px}
+header{background:var(--top);color:var(--topink);padding:28px max(5vw,16px)}
+.in,main{max-width:900px;margin-inline:auto}main{width:calc(100% - 2*max(5vw,16px))}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 8px}header p{margin:0}a{color:inherit}
+h2{font-size:25px;margin:36px 0 10px}.s{color:var(--soft);margin:0 0 14px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg)}
+button:disabled{opacity:.4;cursor:default}.p{background:var(--act);color:var(--actink);border:0;font-weight:700}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+label{display:block;font-weight:600;margin-bottom:14px}
+input:not([type=checkbox],[type=color]),textarea,select{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:400}
+input[type=color]{display:block;width:64px;height:44px;margin-top:4px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--act);flex:none;margin:0}
+.k{display:flex;gap:12px;align-items:center;min-height:44px;margin:0}
+#lista{list-style:none;margin:0;padding:0}
+#lista>li{border-top:1px solid var(--line);padding:12px 0}
+.rad{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rad .k{flex:1 1 300px;cursor:pointer}
+.rad svg{width:84px;flex:none}.rad .n{color:var(--soft);font-weight:400}
+.b{flex:none;display:flex}
+.av svg{opacity:.45}.kn{display:flex;gap:8px;flex-wrap:wrap}.pil{width:44px;padding:0;font-size:19px}
+.f{padding:16px 0 6px;display:grid;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.fa{display:flex;gap:24px}
+#bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px)}
+#bar .in{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}#lage{flex:1 1 260px;margin:0;font-weight:600;font-size:16px}
+ol{padding-left:22px}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Ändra menyn</h1><p>Bocka i rätterna som ska gå att beställa och tryck på Publicera. <a href="meny.html">Se beställningssidan</a></p></div></header>
+<main>
+<h2>Rätter</h2>
+<p class="s" id="antal"></p>
+<ul id="lista"></ul>
+<p class="kn"><button id="ny">Lägg till rätt</button><button id="angra" hidden></button></p>
+
+<h2>Texter på beställningssidan</h2>
+<label>Rubrik<input id="t-rubrik" maxlength="80"></label>
+<label>Text under rubriken<textarea id="t-ingress" rows="2" maxlength="300"></textarea></label>
+<label>Information om leveranstid<input id="t-leverans" maxlength="200"></label>
+
+<h2 id="koppling">Koppling till GitHub</h2>
+<p class="s" id="kstatus">Inte ansluten. Utan koppling kan du ändra och ladda ner filen, men inte publicera direkt.</p>
+<form id="kform">
+<label>Repo (ägare/namn)<input id="repo" placeholder="dittnamn/matlador" autocomplete="username" required pattern="[A-Za-z0-9\-]+/[A-Za-z0-9._\-]+"></label>
+<label>Åtkomstnyckel (token)<input id="token" type="password" autocomplete="current-password" required></label>
+<label class="k"><input id="minns" type="checkbox">Kom ihåg nyckeln på den här datorn</label>
+<p class="s">Bocka bara i på en egen dator. Annars glöms nyckeln när du stänger fliken.</p>
+<p class="kn"><button>Anslut</button><button type="button" id="glom" hidden>Glöm nyckeln</button></p>
+</form>
+<details><summary>Så skapar du en nyckel</summary>
+<ol>
+<li>Öppna <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHubs sida för fine-grained tokens</a>.</li>
+<li>Ge nyckeln ett namn och ett slutdatum.</li>
+<li>Välj <b>Only select repositories</b> och bara det här repot.</li>
+<li>Under <b>Permissions</b> ger du <b>Contents</b> rättigheten <b>Read and write</b>. Inget annat behövs.</li>
+<li>Skapa nyckeln, kopiera den och klistra in den här.</li>
+</ol>
+<p>Nyckeln fungerar som ett lösenord till repot. Dela den inte och lägg den aldrig i någon av filerna.</p>
+</details>
+</main>
+<div id="bar"><div class="in"><p id="lage" role="status">Laddar …</p><div class="kn"><button id="ner">Ladda ner fil</button><button id="pub" class="p">Publicera</button></div></div></div>
+<datalist id="tb"><option>ris<option>pasta<option>potatismos<option>kokt potatis<option>bulgur<option>bröd<option>couscous<option>sylt</datalist>
+<script>
+{
+const $=id=>document.getElementById(id);
+const FARG={ris:'#fff6df',pasta:'#f5d98b',potatismos:'#f7e3a1','kokt potatis':'#f0dc8c',bulgur:'#e3c183',bröd:'#c98a4b',couscous:'#efd58a',sylt:'#b3203a'};
+let d=null, kand='', sparad='', borttagen=null, oppen=null, upptagen=false;   // kand: texten i filen när vi läste den
+const json=()=>JSON.stringify(d,null,2)+'\n';
+const sag=t=>{$('lage').textContent=t};
+const andrad=()=>d&&json()!==sparad;
+const lage=()=>{const n=d.ratter.filter(r=>r.meny).length;$('antal').textContent=`${n} av ${d.ratter.length} rätter är på menyn. Ordningen här blir ordningen på sidan.`;sag(andrad()?'Du har ändringar som inte är publicerade.':'Inga ändringar att publicera.')};
+
+const rita=()=>{
+  $('lista').replaceChildren(...d.ratter.map((r,i)=>{
+    const li=document.createElement('li'); li.className=r.meny?'':'av';
+    li.innerHTML=`<div class="rad"><label class="k"><input type="checkbox" id="m${i}"><span class="b"></span><span><span class="namn"></span> <span class="n"></span></span></label><div class="kn"><button class="pil" data-a="upp">↑</button><button class="pil" data-a="ner">↓</button><button data-a="andra"></button><button data-a="bort">Ta bort</button></div></div>
+<div class="f" hidden><div><label>Namn<input data-f="namn" maxlength="80"></label><label>Rätten består av<textarea data-f="text" rows="2" maxlength="300"></textarea></label><label>Serveras med<input data-f="tillbehor" maxlength="120" list="tb"></label></div><div><label class="k"><input type="checkbox" data-f="veg">Vegetarisk</label><label>Bild<select data-f="bild"><option value="gryta">Gryta eller sås<option value="bullar">Köttbullar<option value="pannkakor">Pannkakor</select></label><div class="fa"><label>Färg på rätten<input type="color" data-f="fargRatt"></label><label>Färg på tillbehöret<input type="color" data-f="fargTillbehor"></label></div></div></div>`;
+    const q=s=>li.querySelector(s), f=q('.f'), knapp=q('[data-a=andra]');
+    const huvud=()=>{const namn=r.namn.trim()||'Ny rätt';q('.b').innerHTML=ritaLada(r);q('.namn').textContent=namn;q('.n').textContent=`nr ${r.nr}${r.veg?', vegetarisk':''}`;li.className=r.meny?'':'av';
+      for(const [a,t] of [['upp','Flytta upp '],['ner','Flytta ner '],['bort','Ta bort ']])q(`[data-a=${a}]`).setAttribute('aria-label',t+namn)};
+    const visaF=()=>{const o=oppen===r;f.hidden=!o;knapp.textContent=o?'Stäng':'Ändra';knapp.setAttribute('aria-expanded',o)};
+    li.stang=visaF;
+    const kryss=q('#m'+i); kryss.checked=r.meny; kryss.onchange=()=>{r.meny=kryss.checked;huvud();lage()};
+    for(const e of li.querySelectorAll('[data-f]')){const k=e.dataset.f; if(e.type==='checkbox')e.checked=r[k];else e.value=r[k];
+      e.oninput=()=>{r[k]=e.type==='checkbox'?e.checked:e.value;
+        if(k==='tillbehor'){const c=FARG[r.tillbehor.trim().toLowerCase()];if(c){r.fargTillbehor=c;q('[data-f=fargTillbehor]').value=c}}
+        huvud();lage()}}
+    knapp.onclick=()=>{oppen=oppen===r?null:r;for(const x of $('lista').children)x.stang()};
+    const flytta=(v,a)=>{d.ratter.splice(i,1);d.ratter.splice(i+v,0,r);rita();const l=$('lista').children[i+v],b=l.querySelector(`[data-a=${a}]`);(b.disabled?l.querySelector('[data-a=andra]'):b).focus()};
+    q('[data-a=upp]').disabled=!i; q('[data-a=ner]').disabled=i===d.ratter.length-1;
+    q('[data-a=upp]').onclick=()=>flytta(-1,'upp'); q('[data-a=ner]').onclick=()=>flytta(1,'ner');
+    q('[data-a=bort]').onclick=()=>{d.ratter.splice(i,1);borttagen=[i,r];$('angra').textContent=`Ångra: ta tillbaka ${r.namn||'rätten'}`;$('angra').hidden=false;rita()};
+    huvud();visaF();return li}));
+  lage()};
+const visa=t=>{d=stada(JSON.parse(t));kand=t;sparad=json();oppen=null;borttagen=null;$('angra').hidden=true;for(const k of ['rubrik','ingress','leverans'])$('t-'+k).value=d[k];rita()};
+
+for(const k of ['rubrik','ingress','leverans'])$('t-'+k).oninput=e=>{if(d){d[k]=e.target.value;lage()}};
+$('ny').onclick=()=>{if(!d)return;const r=stada({ratter:[{nr:Math.max(0,...d.ratter.map(x=>x.nr),borttagen?.[1].nr??0)+1,meny:true,tillbehor:'ris'}]}).ratter[0];d.ratter.push(r);oppen=r;rita();$('lista').lastChild.querySelector('[data-f=namn]').focus()};
+$('angra').onclick=()=>{d.ratter.splice(borttagen[0],0,borttagen[1]);borttagen=null;$('angra').hidden=true;rita()};
+
+// ---- GitHub ----
+const lager=s=>({las:k=>{try{return s().getItem(k)||''}catch{return ''}},skriv:(k,v)=>{try{v?s().setItem(k,v):s().removeItem(k)}catch{}}});
+const kort=lager(()=>sessionStorage), lang=lager(()=>localStorage);
+const delar=location.pathname.split('/').filter(Boolean).slice(0,-1), gh=location.hostname.endsWith('.github.io');
+const projekt=gh&&delar.length>0;
+$('repo').value=lang.las('matlador-repo')||(gh?`${location.hostname.split('.')[0]}/${projekt?delar[0]:location.hostname}`:'');
+let token=kort.las('matlador-token')||lang.las('matlador-token');
+const fil=()=>[...(projekt?delar.slice(1):[]),'ratter.json'].map(x=>encodeURIComponent(decodeURIComponent(x))).join('/');
+const api=async(t,body)=>{
+  const s=await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/contents/${fil()}`,{cache:'no-store',method:body?'PUT':'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t},body:body&&JSON.stringify(body)}).catch(()=>{throw Error('Kunde inte nå GitHub. Kontrollera internetanslutningen.')});
+  if(!s.ok)throw Error({401:'Nyckeln godkändes inte. Den kan vara fel eller ha gått ut.',403:'Nyckeln får inte skriva till repot. Ge den Contents: Read and write.',404:'Hittar inte ratter.json i repot. Kontrollera reponamnet, att filen är uppladdad och att nyckeln gäller för repot.',409:'Filen ändrades samtidigt någon annanstans. Försök igen.'}[s.status]||`GitHub svarade med fel ${s.status}. Försök igen om en stund.`);
+  return s.json()};
+const avkoda=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const koda=t=>btoa(Array.from(new TextEncoder().encode(t),c=>String.fromCharCode(c)).join(''));
+const fel=e=>e.message;
+const ansluten=ja=>{$('kstatus').textContent=ja?`Ansluten till ${$('repo').value.trim()}.`:'Inte ansluten. Utan koppling kan du ändra och ladda ner filen, men inte publicera direkt.';$('glom').hidden=!ja;$('token').required=!ja};
+const anslut=async t=>{const f=await api(t), x=avkoda(f.content);
+  if(x!==kand&&(!andrad()||confirm('Det finns en nyare meny på GitHub. Vill du hämta den? Dina opublicerade ändringar försvinner då.')))visa(x);
+  token=t;ansluten(true)};
+
+$('kform').onsubmit=async e=>{e.preventDefault();const t=$('token').value.trim()||token;$('kstatus').textContent='Ansluter …';
+  try{await anslut(t);lang.skriv('matlador-repo',$('repo').value.trim());kort.skriv('matlador-token',t);lang.skriv('matlador-token',$('minns').checked?t:'');$('token').value=''}
+  catch(x){token='';ansluten(false);$('kstatus').textContent=fel(x)}};
+$('glom').onclick=()=>{token='';kort.skriv('matlador-token','');lang.skriv('matlador-token','');$('minns').checked=false;ansluten(false)};
+
+const giltig=()=>{if(!d)return false;const r=d.ratter.find(x=>!x.namn.trim());if(r){oppen=r;rita();$('lista').children[d.ratter.indexOf(r)].querySelector('[data-f=namn]').focus();sag(`Rätt nr ${r.nr} saknar namn. Fyll i det eller ta bort rätten.`);return false}return true};
+$('pub').onclick=async()=>{
+  if(upptagen||!giltig())return;
+  if(!token){$('koppling').scrollIntoView({block:'start'});$('token').focus({preventScroll:true});sag('Anslut till GitHub först, eller ladda ner filen.');return}
+  if(!andrad()){sag('Inga ändringar att publicera.');return}
+  upptagen=true;$('pub').disabled=true;sag('Publicerar …');const ut=json();
+  try{const f=await api(token);
+    if(avkoda(f.content)!==kand)throw Error('Menyn på GitHub har ändrats sedan du öppnade sidan. Tryck på Anslut för att hämta den senaste.');
+    await api(token,{message:'Uppdatera menyn',content:koda(ut),sha:f.sha});
+    kand=sparad=ut;lage();if(!andrad())sag('Publicerat! Ändringen syns på beställningssidan inom några minuter.');
+  }catch(x){sag(fel(x))}
+  upptagen=false;$('pub').disabled=false};
+$('ner').onclick=()=>{if(!giltig())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));a.download='ratter.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);sag('Ladda upp ratter.json i repot så att den ersätter den gamla. Filen måste heta exakt så.')};
+addEventListener('beforeunload',e=>{if(andrad())e.preventDefault()});
+
+(async()=>{
+  try{visa(await hamtaRatter())}catch{sag('Menyn kunde inte laddas. Sidan måste ligga på webben tillsammans med ratter.json.')}
+  if(token){$('minns').checked=!!lang.las('matlador-token');try{await anslut(token)}catch(x){token='';ansluten(false);$('kstatus').textContent=fel(x)}}
+})();
+}
+</script>
+</body>
+</html>

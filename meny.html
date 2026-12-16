@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beställ matlådor</title>
+<script>
+// Hit skickas beställningarna. Rätter och texter ändrar du i menyinnehall.html.
+const FORMULAR = "https://formspree.io/f/mdezzyrl";
+</script>
+<script src="matlada.js"></script>
+<style>
+:root{color-scheme:light dark;--top:light-dark(#ffc938,#4a1530);--topink:light-dark(#2b1020,#fff1d6);--bg:light-dark(#fff,#1d0d16);--ink:light-dark(#2b1020,#fbeee2);--soft:light-dark(#6d5562,#ccb3bd);--line:light-dark(#d9ccd2,#54374a);--act:light-dark(#b3261e,#ff8a6b);--actink:light-dark(#fff,#2b1020);--box:light-dark(#7a1f3d,#8f2b4c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+header{background:var(--top);color:var(--topink);padding:clamp(28px,5vw,56px) max(5vw,16px) 96px}
+.in,main{max-width:1120px;margin-inline:auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin-block:0 12px}
+header p{margin-block:0}header .lev{width:fit-content;margin:18px 0 0;padding:9px 16px;border-radius:12px;background:var(--box);color:#fff;font-weight:600}header .lev[hidden]{display:none}#lev2{margin:0 0 18px;font-weight:600}
+main{width:calc(100% - 2*max(5vw,16px));margin-top:-64px;padding-bottom:56px}
+#meny{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#meny li{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+#meny svg{display:block;width:100%;padding:18px 18px 0}
+.t{padding:14px 18px 0;flex:1}h2{font-size:21px;line-height:1.2;margin:0 0 6px}.t p{margin:0;color:var(--soft)}
+.veg{font-size:15px;font-weight:600;color:light-dark(#37691b,#a8d582)!important}
+.antal{display:flex;align-items:center;gap:8px;padding:14px 18px 18px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;border-radius:12px;cursor:pointer;border:1.5px solid var(--line);background:none}
+.antal button{width:46px;font-size:22px;line-height:1}.antal output{min-width:2ch;text-align:center;font-weight:700;font-size:20px}.antal span{color:var(--soft)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+form{margin-top:44px;display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+form[hidden]{display:none}#meny .tom{padding:28px 20px}form h2{font-size:28px;margin-bottom:12px}
+label{display:block;font-weight:600;margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:400}
+#summa{white-space:pre-line;margin:0 0 18px}
+#skicka{background:var(--act);color:var(--actink);border:0;font-weight:700;padding:0 24px}
+#kopiera{padding:0 18px}.kn{display:flex;flex-wrap:wrap;gap:10px}button:disabled{opacity:.6;cursor:default}
+#status{font-weight:600;margin:16px 0 0}
+</style>
+</head>
+<body>
+<header><div class="in"><h1 id="rubrik"></h1><p id="ingress"></p><p id="leverans" class="lev" hidden></p></div></header>
+<main>
+<ul id="meny"></ul>
+<form id="form" hidden>
+  <div>
+    <h2>Dina uppgifter</h2>
+    <label>Namn<input id="namn" autocomplete="name" required maxlength="80"></label>
+    <label>Telefon eller e-post<input id="kontakt" required maxlength="120"></label>
+    <label>Allergier eller önskemål (frivilligt)<textarea id="ovrigt" rows="3" maxlength="600"></textarea></label>
+  </div>
+  <div>
+    <h2>Din beställning</h2>
+    <p id="summa" aria-live="polite"></p>
+    <p id="lev2"></p>
+    <div class="kn"><button id="skicka">Skicka beställning</button><button type="button" id="kopiera">Kopiera texten</button></div>
+    <p id="status" role="status"></p>
+  </div>
+</form>
+</main>
+<script>
+{
+const start=d=>{
+const $=id=>document.getElementById(id), antal={};
+const RATTER={}, val=[];
+for(const x of d.ratter)if(x.meny&&x.namn&&!RATTER[x.nr]){RATTER[x.nr]=x;val.push(x.nr)}
+document.title=$('rubrik').textContent=d.rubrik; $('ingress').textContent=d.ingress;
+$('leverans').textContent=$('lev2').textContent=d.leverans; $('leverans').hidden=!d.leverans;
+if(!val.length){$('meny').innerHTML='<li class="tom">Det finns inga rätter på menyn just nu. Titta in igen snart.</li>';return}
+$('form').hidden=false;
+
+
+for(const n of val){
+  const r=RATTER[n]; antal[n]=0;
+  const li=document.createElement('li');
+  li.innerHTML=ritaLada(r)+`<div class="t"><h2></h2><p></p>${r.veg?'<p class="veg">Vegetarisk</p>':''}</div><div class="antal"><button type="button">−</button><output>0</output><button type="button">+</button><span>portioner</span></div>`;
+  li.querySelector('h2').textContent=r.namn; li.querySelector('.t p').textContent=beskrivning(r);
+  const [m,p]=li.querySelectorAll('button'), o=li.querySelector('output');
+  m.setAttribute('aria-label','Minska antal '+r.namn); p.setAttribute('aria-label','Öka antal '+r.namn);
+  const andra=d=>{antal[n]=Math.min(50,Math.max(0,antal[n]+d));o.textContent=antal[n];visa()};
+  m.onclick=()=>andra(-1); p.onclick=()=>andra(1);
+  $('meny').append(li);
+}
+const rader=()=>val.filter(n=>antal[n]).map(n=>`${antal[n]} × ${RATTER[n].namn}`);
+const totalt=()=>val.reduce((s,n)=>s+antal[n],0);
+const visa=()=>{$('summa').textContent=totalt()?rader().join('\n')+`\n\nTotalt ${totalt()} ${totalt()===1?'portion':'portioner'}`:'Du har inte valt någon rätt än.';$('status').textContent=''};
+const text=()=>`Beställning av matlådor\n\n${rader().join('\n')}\nTotalt: ${totalt()}\n\nNamn: ${$('namn').value.trim()}\nKontakt: ${$('kontakt').value.trim()}\nAllergier/önskemål: ${$('ovrigt').value.trim()||'–'}`;
+const sag=t=>{$('status').textContent=t};
+const klar=()=>{if(!totalt()){sag('Välj minst en portion först.');return false}return $('form').reportValidity()};
+visa();
+
+$('kopiera').onclick=async()=>{if(!klar())return;try{await navigator.clipboard.writeText(text());sag('Texten är kopierad.')}catch{sag('Det gick inte att kopiera i den här webbläsaren.')}};
+
+$('form').onsubmit=async e=>{
+  e.preventDefault(); if(!klar())return;
+    $('skicka').disabled=true; sag('Skickar …');
+    const kontakt=$('kontakt').value.trim(), mejl=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kontakt)?{email:kontakt}:{}; // gör att du kan svara direkt på mejlet
+    try{
+      const svar=await fetch(FORMULAR,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({namn:$('namn').value.trim(),kontakt,...mejl,_subject:'Beställning av matlådor',bestallning:rader().join(', '),totalt:totalt(),onskemal:$('ovrigt').value.trim()})});
+      if(!svar.ok)throw 0;
+      for(const n of val)antal[n]=0;
+      document.querySelectorAll('#meny output').forEach(o=>o.textContent=0);
+      $('ovrigt').value=''; visa(); sag(('Tack! Din beställning är skickad. '+d.leverans).trim());
+    }catch{sag('Beställningen kunde inte skickas. Försök igen om en stund.')}
+    $('skicka').disabled=false;
+};
+};
+hamtaRatter().then(t=>start(stada(JSON.parse(t)))).catch(()=>{document.getElementById('rubrik').textContent='Matlådor';document.getElementById('meny').innerHTML='<li class="tom">Menyn kunde inte laddas. Ladda om sidan om en stund.</li>'});
+}
+</script>
+</body>
+</html>
