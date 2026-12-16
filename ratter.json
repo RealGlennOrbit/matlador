@@ -9,7 +9,7 @@
       "text": "Köttbullar med svampsås.",
       "tillbehor": "potatismos och lingon",
       "veg": false,
-      "meny": true,
+      "meny": false,
       "bild": "bullar",
       "fargTillbehor": "#f7e3a1",
       "fargRatt": "#d9b384"
@@ -53,7 +53,7 @@
       "text": "Kyckling i krämig, kryddig tomatsås.",
       "tillbehor": "ris",
       "veg": false,
-      "meny": true,
+      "meny": false,
       "bild": "gryta",
       "fargTillbehor": "#fff6df",
       "fargRatt": "#dd6b2c"
@@ -103,17 +103,6 @@
       "fargRatt": "#8f2a1c"
     },
     {
-      "nr": 7,
-      "namn": "Kycklinggryta med ajvar",
-      "text": "Kyckling, paprika och ajvar.",
-      "tillbehor": "bulgur",
-      "veg": false,
-      "meny": false,
-      "bild": "gryta",
-      "fargTillbehor": "#e3c183",
-      "fargRatt": "#cf4a28"
-    },
-    {
       "nr": 8,
       "namn": "Kalops med potatismos",
       "text": "Långkokt nötkött med morot och kryddpeppar.",
@@ -123,6 +112,17 @@
       "bild": "gryta",
       "fargTillbehor": "#f7e3a1",
       "fargRatt": "#6e3a22"
+    },
+    {
+      "nr": 7,
+      "namn": "Kycklinggryta med ajvar",
+      "text": "Kyckling, paprika och ajvar.",
+      "tillbehor": "bulgur",
+      "veg": false,
+      "meny": false,
+      "bild": "gryta",
+      "fargTillbehor": "#e3c183",
+      "fargRatt": "#cf4a28"
     },
     {
       "nr": 9,
@@ -145,6 +145,28 @@
       "bild": "gryta",
       "fargTillbehor": "#5f8a3c",
       "fargRatt": "#c8452a"
+    },
+    {
+      "nr": 14,
+      "namn": "Köttfärsbiff med potatis och svampsås",
+      "text": "",
+      "tillbehor": "Potatis",
+      "veg": false,
+      "meny": true,
+      "bild": "gryta",
+      "fargTillbehor": "#fff6df",
+      "fargRatt": "#dd6b2c"
+    },
+    {
+      "nr": 15,
+      "namn": "Fiskgryta med saffran",
+      "text": "Två sorters fisk och grönsaker som varsamt kokas tillsammans med saffran",
+      "tillbehor": "bröd",
+      "veg": false,
+      "meny": true,
+      "bild": "gryta",
+      "fargTillbehor": "#c98a4b",
+      "fargRatt": "#dd6b2c"
     }
   ]
 }
